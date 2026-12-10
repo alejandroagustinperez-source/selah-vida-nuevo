@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import RafaelGuide from '../components/RafaelGuide';
+import CodigosAdmin from '../components/CodigosAdmin';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../supabase';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
@@ -277,6 +278,8 @@ export default function Admin() {
             </table>
           </div>
         </div>
+
+        <CodigosAdmin />
 
       </div>
     </div>

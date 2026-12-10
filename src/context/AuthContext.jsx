@@ -61,13 +61,25 @@ export function AuthProvider({ children }) {
     if (error) throw error;
   };
 
+  const loginWithCode = async (codigo) => {
+    const res = await fetch(`${API_BASE}/codigo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accion: 'entrar', codigo }),
+    });
+    if (!res.ok) throw new Error('Código no válido');
+    const { token_hash } = await res.json();
+    const { error } = await supabase.auth.verifyOtp({ token_hash, type: 'magiclink' });
+    if (error) throw error;
+  };
+
   const logout = async () => {
     await supabase.auth.signOut();
     setIsPremium(false);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, isPremium, checkPremium, login, register, loginWithGoogle, logout }}>
+    <AuthContext.Provider value={{ user, loading, isPremium, checkPremium, login, register, loginWithGoogle, loginWithCode, logout }}>
       {children}
     </AuthContext.Provider>
   );

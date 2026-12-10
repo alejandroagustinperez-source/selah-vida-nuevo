@@ -8,7 +8,11 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [googleLoading, setGoogleLoading] = useState(false);
-  const { login, loginWithGoogle } = useAuth();
+  const { login, loginWithGoogle, loginWithCode } = useAuth();
+  const params = new URLSearchParams(window.location.search);
+  const [modoCodigo, setModoCodigo] = useState(!!params.get('c'));
+  const [codigo, setCodigo] = useState(params.get('c') || '');
+  const [entrando, setEntrando] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -23,6 +27,53 @@ export default function Login() {
         : 'Error al iniciar sesión');
     }
   };
+
+  const handleCodigo = async (e) => {
+    e.preventDefault();
+    setError('');
+    setEntrando(true);
+    try {
+      await loginWithCode(codigo);
+      navigate('/chat');
+    } catch {
+      setError('Ese código no es válido. Revisalo o pedí uno nuevo.');
+      setEntrando(false);
+    }
+  };
+
+  useEffect(() => { if (params.get('c')) handleCodigo({ preventDefault() {} }); }, []);
+
+  if (modoCodigo) {
+    return (
+      <div className="min-h-screen bg-cream flex items-center justify-center px-6 py-20">
+        <div className="w-full max-w-md">
+          <div className="text-center mb-8">
+            <Link to="/" className="inline-block mb-3"><img src="/logo.png" alt="Selah Vida" style={{ height: '48px', width: 'auto', objectFit: 'contain' }} /></Link>
+            <h1 className="font-serif text-3xl font-bold">Selah Vida</h1>
+            <p className="text-dark-blue/60 mt-1">Entrar con tu código</p>
+          </div>
+          <form onSubmit={handleCodigo} className="bg-white rounded-3xl p-8 shadow-sm border border-gold/10">
+            {error && <div className="bg-red-50 text-red-600 text-sm rounded-xl p-3 mb-4 text-center">{error}</div>}
+            <label className="block text-sm font-medium text-dark-blue/70 mb-1">Tu código</label>
+            <input
+              type="text" required value={codigo} autoComplete="off" autoCapitalize="characters"
+              onChange={(e) => setCodigo(e.target.value)}
+              className="w-full px-4 py-3 rounded-xl border border-gold/20 mb-6 bg-cream/50 text-center text-xl tracking-widest uppercase focus:outline-none focus:ring-2 focus:ring-gold/40"
+              placeholder="XXXX-XXXX"
+            />
+            <button type="submit" disabled={entrando} className="w-full bg-gold text-white py-3.5 rounded-full font-semibold hover:bg-gold-dark transition-colors disabled:opacity-50">
+              {entrando ? 'Entrando...' : 'Entrar'}
+            </button>
+            <p className="text-center text-sm text-dark-blue/50 mt-4">
+              <button type="button" onClick={() => { setModoCodigo(false); setError(''); }} className="text-gold font-medium hover:underline">
+                Prefiero entrar con email o Google
+              </button>
+            </p>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-cream flex items-center justify-center px-6 py-20">
@@ -78,6 +129,12 @@ export default function Login() {
           </button>
 
           <p className="text-center text-sm text-dark-blue/50 mt-4">
+            <button type="button" onClick={() => setModoCodigo(true)} className="text-gold font-medium hover:underline">
+              Entrar con un código
+            </button>
+          </p>
+
+          <p className="text-center text-sm text-dark-blue/50 mt-2">
             ¿No tenés cuenta?{' '}
             <Link to="/register" className="text-gold font-medium hover:underline">Registrate</Link>
           </p>
