@@ -91,6 +91,19 @@ export default async function handler(req, res) {
       return res.json({ ok: true, nick, codigo });
     }
 
+    if (body.accion === 'extender') {
+      const dias = Math.max(1, Math.min(3650, parseInt(body.dias, 10) || 30));
+      const { data: fila } = await supabase.from('codigos_acceso').select('user_id').eq('id', body.id).maybeSingle();
+      if (!fila) return res.status(404).json({ error: 'Código no encontrado' });
+      const { data: perfil } = await supabase.from('profiles').select('is_premium,premium_until').eq('id', fila.user_id).maybeSingle();
+      // si todavía tiene días a favor se suman a esos; si ya venció (o no era premium) se cuentan desde hoy
+      const actual = perfil?.premium_until ? new Date(perfil.premium_until).getTime() : 0;
+      const base = perfil?.is_premium && actual > Date.now() ? actual : Date.now();
+      const premium_until = new Date(base + dias * 86400000).toISOString();
+      await supabase.from('profiles').update({ is_premium: true, premium_until }).eq('id', fila.user_id);
+      return res.json({ ok: true, premium_until });
+    }
+
     if (body.accion === 'desactivar') {
       await supabase.from('codigos_acceso').update({ activo: !!body.activo }).eq('id', body.id);
       return res.json({ ok: true });

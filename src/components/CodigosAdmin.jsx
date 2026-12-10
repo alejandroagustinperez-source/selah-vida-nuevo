@@ -100,6 +100,7 @@ export default function CodigosAdmin() {
                   <td className="pr-3">{c.premium ? `Sí${c.premium_hasta ? ' hasta ' + fecha(c.premium_hasta) : ''}` : 'No'}</td>
                   <td className="pr-3">{fecha(c.ultimo_uso)}</td>
                   <td>
+                    <button onClick={async () => { await llamar({ accion: 'extender', id: c.id, dias: 30 }); cargar(); }} className="text-green-400 mr-2">+30 días</button>
                     <button onClick={() => copiar(link(c.codigo))} className="text-gold mr-2">Copiar link</button>
                     <button onClick={async () => { await llamar({ accion: 'desactivar', id: c.id, activo: !c.activo }); cargar(); }}
                       className="text-gray-400">{c.activo ? 'Desactivar' : 'Activar'}</button>
