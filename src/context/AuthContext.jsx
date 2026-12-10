@@ -9,17 +9,19 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isPremium, setIsPremium] = useState(false);
+  const [premiumUntil, setPremiumUntil] = useState(null);
 
   const checkPremium = async () => {
     try {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) { setIsPremium(false); return; }
+      if (!session) { setIsPremium(false); setPremiumUntil(null); return; }
       const res = await fetch(`${API_BASE}/usage`, {
         headers: { Authorization: `Bearer ${session.access_token}` },
       });
       if (!res.ok) { setIsPremium(false); return; }
       const data = await res.json();
       setIsPremium(data?.isPremium ?? false);
+      setPremiumUntil(data?.premiumUntil ?? null);
     } catch {
       setIsPremium(false);
     }
@@ -79,7 +81,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, isPremium, checkPremium, login, register, loginWithGoogle, loginWithCode, logout }}>
+    <AuthContext.Provider value={{ user, loading, isPremium, premiumUntil, checkPremium, login, register, loginWithGoogle, loginWithCode, logout }}>
       {children}
     </AuthContext.Provider>
   );

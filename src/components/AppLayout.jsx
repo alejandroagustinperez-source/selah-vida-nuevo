@@ -56,7 +56,11 @@ function formatDate(dateStr) {
 }
 
 export default function AppLayout({ children }) {
-  const { user, logout, isPremium } = useAuth();
+  const { user, logout, isPremium, premiumUntil } = useAuth();
+  const [avisoCerrado, setAvisoCerrado] = useState(() => { try { return sessionStorage.getItem('sv-aviso-venc') === '1'; } catch { return false; } });
+  const horasRestantes = premiumUntil ? (new Date(premiumUntil).getTime() - Date.now()) / 3600000 : null;
+  const diasRestantes = horasRestantes !== null && horasRestantes > 0 ? Math.ceil(horasRestantes / 24) : null;
+  const mostrarAviso = isPremium && diasRestantes !== null && diasRestantes <= 2 && !avisoCerrado;
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -503,7 +507,25 @@ export default function AppLayout({ children }) {
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0" style={{ backgroundColor: '#FAF7F2' }}>
-        <div className="flex-1 min-h-0 lg:pt-0 pt-[52px]">
+        {mostrarAviso && (
+          <div className="lg:mt-0 mt-[52px] flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-sm" style={{ backgroundColor: '#C9922A', color: '#FAF7F2' }}>
+            <span>
+              ⏳ {diasRestantes === 1 ? 'Te queda 1 día de Premium.' : `Te quedan ${diasRestantes} días de Premium.`} Tu mes está por vencer.
+            </span>
+            <a
+              href="https://wa.me/5492665066606?text=Hola%20Alejandro%2C%20quiero%20renovar%20mi%20Premium%20de%20Selah%20Vida%20%F0%9F%99%8F"
+              target="_blank" rel="noopener noreferrer"
+              className="font-semibold underline whitespace-nowrap"
+            >
+              Hablar con el administrador
+            </a>
+            <button
+              onClick={() => { try { sessionStorage.setItem('sv-aviso-venc', '1'); } catch {} setAvisoCerrado(true); }}
+              className="opacity-80 hover:opacity-100" aria-label="Cerrar aviso"
+            >✕</button>
+          </div>
+        )}
+        <div className={`flex-1 min-h-0 lg:pt-0 ${mostrarAviso ? 'pt-0' : 'pt-[52px]'}`}>
           {children}
         </div>
       </div>
