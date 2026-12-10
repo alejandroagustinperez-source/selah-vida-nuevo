@@ -42,7 +42,7 @@ export default function Terms() {
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">4. Plan gratuito y premium</h2>
           <p>
-            El plan gratuito permite hasta 20 mensajes diarios con Rafael y acceso limitado a funcionalidades. El plan Premium ($4.99/mes) brinda acceso ilimitado a todas las funcionalidades. Los pagos se procesan a través de Hotmart y están sujetos a sus términos y condiciones.
+            El plan gratuito permite hasta 20 mensajes diarios con Rafael y acceso limitado a funcionalidades. El plan Premium ($2.500 por mes, equivalente a US$1,50) brinda acceso ilimitado a todas las funcionalidades. El Premium se activa en forma manual por WhatsApp una vez confirmado el pago.
           </p>
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">5. Limitación de responsabilidad</h2>
@@ -52,7 +52,7 @@ export default function Terms() {
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">6. Cancelación y reembolsos</h2>
           <p>
-            Podés cancelar tu suscripción Premium en cualquier momento. Los reembolsos se manejan de acuerdo con la política de Hotmart. Al cancelar, tu cuenta volverá al plan gratuito al final del período de facturación actual.
+            Podés dejar tu suscripción Premium en cualquier momento: no hace falta ningún trámite, alcanza con no pagar el mes siguiente. Al vencer el período pago, tu cuenta vuelve al plan gratuito.
           </p>
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">7. Modificaciones</h2>

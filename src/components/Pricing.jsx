@@ -51,8 +51,8 @@ export default function Pricing() {
           <div className="flex-[1_1_320px] min-w-0 bg-sv-teal text-sv-cream rounded-3xl p-8 md:p-9 flex flex-col gap-6">
             <h3 className="font-display text-[26px] font-semibold">Premium</h3>
             <p className="flex items-baseline gap-2">
-              <span className="text-[40px] font-semibold leading-none">USD 4,99</span>
-              <span className="text-sv-sage">por mes</span>
+              <span className="text-[40px] font-semibold leading-none">$2.500</span>
+              <span className="text-sv-sage">por mes (USD 1,50)</span>
             </p>
             <ul className="flex flex-col gap-2.5 text-[17px] text-sv-mist">
               <li className="flex gap-2.5 items-start">
@@ -75,7 +75,7 @@ export default function Pricing() {
               Suscribirme a Premium
             </a>
             <p className="text-sm text-sv-sage text-center">
-              Te atendemos por WhatsApp y activamos tu Premium. Cancelas cuando quieras.{' '}
+              Te atendemos por WhatsApp y activamos tu Premium. Si no querés seguir, simplemente no pagás el mes siguiente.{' '}
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline text-sv-mist hover:text-white">
                 ¿Dudas? Escríbenos por WhatsApp
               </a>

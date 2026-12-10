@@ -323,7 +323,7 @@ export default function Chat() {
       if (res.status === 403 && data.premiumRequired) {
         const limitMsg = {
           role: 'model',
-          content: `🙏 Has alcanzado el límite de 20 mensajes gratuitos de hoy.\n\nActualizá a **Premium** por solo **$4.99/mes** para seguir conversando sin límites y acceder a todas las funcionalidades.`,
+          content: `🙏 Has alcanzado el límite de 20 mensajes gratuitos de hoy.\n\nActualizá a **Premium** por solo **$2.500/mes (US$1,50)** para seguir conversando sin límites y acceder a todas las funcionalidades.`,
           premiumBlock: true,
         };
         const finalMessages = [...updatedMessages, limitMsg];
@@ -446,7 +446,7 @@ export default function Chat() {
                     className="inline-block text-sm px-6 py-2.5 rounded-lg font-semibold transition-colors"
                     style={{ backgroundColor: '#C9922A', color: '#FAF7F2' }}
                   >
-                    Obtener Premium — $4.99/mes
+                    Obtener Premium — $2.500/mes (US$1,50)
                   </a>
                 </>
               ) : (

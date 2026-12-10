@@ -64,7 +64,7 @@ export default function LimitModal({ resetIn, onClose }) {
             className="block w-full text-sm px-6 py-3.5 rounded-lg font-semibold transition-colors"
             style={{ backgroundColor: '#C9922A', color: '#FAF7F2' }}
           >
-            🌟 Hazte Premium — $4.99/mes
+            🌟 Hazte Premium — $2.500/mes (US$1,50)
           </a>
           <button
             onClick={() => setDismissed(true)}
