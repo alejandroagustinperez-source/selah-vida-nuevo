@@ -17,7 +17,7 @@ const premium = [
   'Música de alabanza sin interrupciones',
 ];
 
-const HOTMART_URL = 'https://pay.hotmart.com/Q105734847S';
+const HOTMART_URL = 'https://wa.me/5492665066606?text=Hola%20Alejandro%2C%20quiero%20suscribirme%20a%20Selah%20Vida%20Premium%20%F0%9F%99%8F'; // Premium se activa por WhatsApp (Hotmart dado de baja)
 const WHATSAPP_URL = 'https://wa.me/5492665066606?text=Hola%20Alejandro%2C%20tengo%20una%20consulta%20sobre%20Selah%20Vida%20Premium';
 
 export default function Pricing() {
@@ -75,7 +75,7 @@ export default function Pricing() {
               Suscribirme a Premium
             </a>
             <p className="text-sm text-sv-sage text-center">
-              Pago seguro con Hotmart. Cancelas cuando quieras.{' '}
+              Te atendemos por WhatsApp y activamos tu Premium. Cancelas cuando quieras.{' '}
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline text-sv-mist hover:text-white">
                 ¿Dudas? Escríbenos por WhatsApp
               </a>

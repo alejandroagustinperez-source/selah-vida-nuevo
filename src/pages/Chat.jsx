@@ -401,7 +401,7 @@ export default function Chat() {
             Te quedan <span className="font-semibold">{limit - used}</span> mensajes hoy.{' '}
             Con Premium tenés mensajes ilimitados.{' '}
             <a
-              href="https://pay.hotmart.com/Q105734847S"
+              href="https://wa.me/5492665066606?text=Hola%20Alejandro%2C%20quiero%20suscribirme%20a%20Selah%20Vida%20Premium%20%F0%9F%99%8F"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold hover:underline"
@@ -442,7 +442,7 @@ export default function Chat() {
                   <p className="whitespace-pre-wrap mb-3">{msg.content}</p>
                   <a
                     href="#"
-                    onClick={(e) => { e.preventDefault(); window.open('https://pay.hotmart.com/Q105734847S', '_blank'); }}
+                    onClick={(e) => { e.preventDefault(); window.open('https://wa.me/5492665066606?text=Hola%20Alejandro%2C%20quiero%20suscribirme%20a%20Selah%20Vida%20Premium%20%F0%9F%99%8F', '_blank'); }}
                     className="inline-block text-sm px-6 py-2.5 rounded-lg font-semibold transition-colors"
                     style={{ backgroundColor: '#C9922A', color: '#FAF7F2' }}
                   >

@@ -29,7 +29,7 @@ export default function LimitModal({ resetIn, onClose }) {
           </p>
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="https://pay.hotmart.com/Q105734847S"
+              href="https://wa.me/5492665066606?text=Hola%20Alejandro%2C%20quiero%20suscribirme%20a%20Selah%20Vida%20Premium%20%F0%9F%99%8F"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs sm:text-sm px-4 py-1.5 rounded font-semibold transition-colors"
@@ -58,7 +58,7 @@ export default function LimitModal({ resetIn, onClose }) {
 
         <div className="space-y-3">
           <a
-            href="https://pay.hotmart.com/Q105734847S"
+            href="https://wa.me/5492665066606?text=Hola%20Alejandro%2C%20quiero%20suscribirme%20a%20Selah%20Vida%20Premium%20%F0%9F%99%8F"
             target="_blank"
             rel="noopener noreferrer"
             className="block w-full text-sm px-6 py-3.5 rounded-lg font-semibold transition-colors"
