@@ -44,7 +44,7 @@ export default function Privacy() {
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">5. Cookies</h2>
           <p>
-            Utilizamos cookies esenciales para el funcionamiento de la plataforma. No utilizamos cookies de rastreo publicitario ni compartimos datos con anunciantes.
+            Utilizamos cookies esenciales para el funcionamiento de la plataforma y cookies de medición de Google Analytics y Microsoft Clarity, que nos muestran cómo se usa el sitio (páginas visitadas, toques y desplazamiento). En Clarity los textos quedan ocultos. No vendemos tus datos a anunciantes.
           </p>
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">6. Contacto</h2>
