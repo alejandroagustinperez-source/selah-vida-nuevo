@@ -11,10 +11,10 @@ const free = [
 const premium = [
   'Chat con Rafael sin límite',
   'Historial de conversaciones guardado',
-  'Juegos bíblicos sin límite diario',
-  'El Lienzo Sagrado completo',
-  'Oración guiada sin límite',
-  'Música de alabanza sin interrupciones',
+  'Juegos bíblicos',
+  'El Lienzo Sagrado',
+  'Oración guiada: siete caminos',
+  'Música de alabanza',
 ];
 
 const HOTMART_URL = 'https://wa.me/5492665066606?text=Hola%20Alejandro%2C%20quiero%20suscribirme%20a%20Selah%20Vida%20Premium%20%F0%9F%99%8F'; // Premium se activa por WhatsApp (Hotmart dado de baja)
