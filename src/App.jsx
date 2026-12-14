@@ -59,16 +59,23 @@ function HomePage() {
         <FinalCta />
       </main>
       <Footer />
-      <RafaelWidget />
+      <Privado><RafaelWidget /></Privado>
     </div>
   );
 }
 
+// Clarity no guarda los textos de lo que va adentro (conversaciones, oraciones, datos de usuarios).
+function Privado({ children }) {
+  return <div data-clarity-mask="true" style={{ display: 'contents' }}>{children}</div>;
+}
+
 function ProtectedLayout({ children }) {
   return (
-    <ProtectedRoute>
-      <AppLayout>{children}</AppLayout>
-    </ProtectedRoute>
+    <Privado>
+      <ProtectedRoute>
+        <AppLayout>{children}</AppLayout>
+      </ProtectedRoute>
+    </Privado>
   );
 }
 
@@ -79,8 +86,8 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<><Navbar /><Login /></>} />
-          <Route path="/register" element={<><Navbar /><Register /></>} />
+          <Route path="/login" element={<Privado><Navbar /><Login /></Privado>} />
+          <Route path="/register" element={<Privado><Navbar /><Register /></Privado>} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="/chat" element={<ProtectedLayout><Chat /></ProtectedLayout>} />
           <Route path="/music" element={<ProtectedLayout><Music /></ProtectedLayout>} />

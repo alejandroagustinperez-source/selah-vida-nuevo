@@ -10,7 +10,7 @@ export default function Privacy() {
         <h1 className="font-serif text-3xl font-bold mb-8">Política de Privacidad</h1>
 
         <div className="bg-white rounded-3xl p-8 md:p-10 shadow-sm border border-gold/10 space-y-5 text-sm text-dark-blue/80 leading-relaxed">
-          <p><strong>Última actualización:</strong> Mayo 2026</p>
+          <p><strong>Última actualización:</strong> Diciembre 2026</p>
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">1. Información que recopilamos</h2>
           <p>
@@ -44,7 +44,7 @@ export default function Privacy() {
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">5. Cookies</h2>
           <p>
-            Utilizamos cookies esenciales para el funcionamiento de la plataforma y cookies de medición de Google Analytics y Microsoft Clarity, que nos muestran cómo se usa el sitio (páginas visitadas, toques y desplazamiento). En Clarity los textos quedan ocultos. No vendemos tus datos a anunciantes.
+            Utilizamos cookies esenciales para el funcionamiento de la plataforma y cookies de medición de Google Analytics y Microsoft Clarity, que nos muestran cómo se usa el sitio (páginas visitadas, toques y desplazamiento). En Clarity no se guarda el texto de tus conversaciones con Rafael, tus oraciones ni los datos de tu cuenta. No vendemos tus datos a anunciantes.
           </p>
 
           <h2 className="font-serif text-lg font-bold text-dark-blue">6. Contacto</h2>
